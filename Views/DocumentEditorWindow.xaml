@@ -1,0 +1,38 @@
+﻿ ﻿<Window x:Class="WatthaqArchiveSystem.Views.DocumentEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="بيانات الوثيقة" Height="450" Width="500"
+        WindowStartupLocation="CenterOwner" FlowDirection="RightToLeft" ResizeMode="NoResize">
+
+    <Grid Margin="20">
+        <StackPanel>
+            <TextBlock Text="عنوان الوثيقة:" FontWeight="Bold" Margin="0,0,0,5"/>
+            <TextBox x:Name="TitleTextBox" Height="30" Margin="0,0,0,15" Style="{StaticResource ModernTextBox}"/>
+
+            <TextBlock Text="الفئة:" FontWeight="Bold" Margin="0,0,0,5"/>
+            <ComboBox x:Name="CategoryComboBox" Height="30" Margin="0,0,0,15"
+                      DisplayMemberPath="Name" SelectedValuePath="Id"/>
+
+            <TextBlock Text="الوصف:" FontWeight="Bold" Margin="0,0,0,5"/>
+            <TextBox x:Name="DescriptionTextBox" Height="60" TextWrapping="Wrap" Margin="0,0,0,15" Style="{StaticResource ModernTextBox}"/>
+
+            <TextBlock Text="الملف المرفق:" FontWeight="Bold" Margin="0,0,0,5"/>
+            <Grid Margin="0,0,0,15">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="FilePathTextBox" IsReadOnly="True" Height="30" VerticalContentAlignment="Center" TextChanged="FilePathTextBox_TextChanged" Style="{StaticResource ModernTextBox}"/>
+                <Button Content="اختيار ملف..." Width="80" Height="30" Grid.Column="1" Margin="5,0,0,0"
+                        Style="{StaticResource SecondaryButton}" Click="SelectFile_Click"/>
+            </Grid>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,20,0,0">
+                <Button x:Name="SaveButton" Content="حفظ" Width="100" Height="35" Margin="0,0,10,0"
+                        Style="{StaticResource PrimaryButton}" Click="SaveButton_Click"/>
+                <Button Content="إلغاء" Width="100" Height="35" Style="{StaticResource SecondaryButton}" Click="CancelButton_Click" RenderTransformOrigin="1.2,0.291"/>
+            </StackPanel>
+
+        </StackPanel>
+    </Grid>
+</Window>

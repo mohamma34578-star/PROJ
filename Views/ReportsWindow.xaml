@@ -1,0 +1,85 @@
+﻿ ﻿<Window x:Class="WatthaqArchiveSystem.Views.ReportsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="التقارير والإحصائيات" Height="600" Width="900"
+        WindowStartupLocation="CenterOwner" FlowDirection="RightToLeft">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#F8F9FA" BorderBrush="#DDD" BorderThickness="1" CornerRadius="8" Padding="15" Margin="0,0,0,20">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" HorizontalAlignment="Center">
+                    <TextBlock Text="إجمالي الوثائق" Foreground="#7F8C8D" HorizontalAlignment="Center"/>
+                    <TextBlock x:Name="TotalDocsText" Text="0" FontWeight="Bold" FontSize="24" Foreground="#2C3E50" HorizontalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" HorizontalAlignment="Center">
+                    <TextBlock Text="حجم الأرشيف" Foreground="#7F8C8D" HorizontalAlignment="Center"/>
+                    <TextBlock x:Name="TotalSizeText" Text="0 MB" FontWeight="Bold" FontSize="24" Foreground="#3498DB" HorizontalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" HorizontalAlignment="Center">
+                    <TextBlock Text="الوثائق هذا الشهر" Foreground="#7F8C8D" HorizontalAlignment="Center"/>
+                    <TextBlock x:Name="MonthDocsText" Text="0" FontWeight="Bold" FontSize="24" Foreground="#27AE60" HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <GroupBox Grid.Row="1" Header="تخصيص التقرير" Margin="0,0,0,10">
+            <Grid Margin="10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Text="من تاريخ:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                <DatePicker x:Name="StartDatePicker" Grid.Column="1" Margin="0,0,15,0"/>
+
+                <TextBlock Grid.Column="2" Text="إلى تاريخ:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                <DatePicker x:Name="EndDatePicker" Grid.Column="3" Margin="0,0,15,0"/>
+
+                <TextBlock Grid.Column="4" Text="المستخدم:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                <ComboBox x:Name="UserFilterCombo" Grid.Column="5" DisplayMemberPath="FullName" SelectedValuePath="Id" Margin="0,0,15,0"/>
+
+                <Button Grid.Column="6" Content="عرض التقرير" Width="100" Style="{StaticResource PrimaryButton}" Click="GenerateReport_Click"/>
+            </Grid>
+        </GroupBox>
+
+        <DataGrid x:Name="ReportDataGrid" Grid.Row="2" AutoGenerateColumns="False" IsReadOnly="True" 
+                  AlternatingRowBackground="#F2F2F2" GridLinesVisibility="Horizontal"
+                  Style="{StaticResource ModernDataGrid}"
+                  CellStyle="{StaticResource ModernDataGridCell}"
+                  RowStyle="{StaticResource ModernDataGridRow}"
+                  ColumnHeaderStyle="{StaticResource ModernDataGridColumnHeader}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="العنوان" Binding="{Binding Title}" Width="*"/>
+                <DataGridTextColumn Header="الفئة" Binding="{Binding CategoryName}" Width="120"/>
+                <DataGridTextColumn Header="أضيف بواسطة" Binding="{Binding CreatedByName}" Width="120"/>
+                <DataGridTextColumn Header="تاريخ الإضافة" Binding="{Binding CreatedDate, StringFormat='{}{0:yyyy/MM/dd HH:mm}'}" Width="150"/>
+                <DataGridTextColumn Header="الحجم (KB)" Binding="{Binding FileSizeKB}" Width="100"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,15,0,0">
+            <Button Content="تصدير إلى Excel (CSV)" Style="{StaticResource SuccessButton}" 
+                    Padding="15,5" Click="ExportCsv_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

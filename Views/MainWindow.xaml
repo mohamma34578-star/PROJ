@@ -1,0 +1,333 @@
+﻿<Window x:Class="WatthaqArchiveSystem.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="وثّاق - نظام الأرشفة الإلكترونة"
+        Height="800" Width="1400"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        WindowState="Maximized"
+        Cursor="Arrow"
+        WindowStartupLocation="CenterScreen">
+
+    <Border Background="{StaticResource BackgroundColor}"
+            CornerRadius="10"
+            BorderBrush="{StaticResource BorderColor}"
+            BorderThickness="1">
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- شريط العنوان العلوي -->
+            <Border Grid.Row="0"
+                    Background="{StaticResource PrimaryColor}"
+                    CornerRadius="10,10,0,0"
+                    MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                <Grid Height="50">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- معلومات المستخدم -->
+                    <StackPanel Grid.Column="0" 
+                               Orientation="Horizontal"
+                               HorizontalAlignment="Right"
+                               VerticalAlignment="Center"
+                               Margin="20,0">
+                        <TextBlock x:Name="UserNameText"
+                                 Foreground="{StaticResource TextLightColor}"
+                                 FontFamily="{StaticResource ArabicFont}"
+                                 FontSize="{StaticResource FontSizeNormal}"
+                                 VerticalAlignment="Center"
+                                 Margin="0,0,10,0"/>
+
+                    </StackPanel>
+
+                    <!-- أزرار التحكم بالنافذة -->
+                    <StackPanel Grid.Column="1"
+                               Orientation="Horizontal"
+                               HorizontalAlignment="Left"
+                               Margin="10,0">
+                        <Button Background="#FF00A3FF" Content="−"
+                               Style="{StaticResource IconButton}"
+                               Foreground="{StaticResource TextLightColor}"
+                               FontSize="20"
+                               Click="MinimizeButton_Click"/>
+                        <Button Background="LightBlue" Content="□"
+                               Style="{StaticResource IconButton}"
+                               Foreground="{StaticResource TextLightColor}"
+                               FontSize="16"
+                               Click="MaximizeButton_Click"/>
+                        <Button Background="IndianRed" Content="✕"
+                               Style="{StaticResource IconButton}"
+                               Foreground="{StaticResource TextLightColor}"
+                               Click="CloseButton_Click"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- المحتوى الرئيسي -->
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="250"/>
+                    <ColumnDefinition Width="799*"/>
+                    <ColumnDefinition Width="285*"/>
+                    <ColumnDefinition Width="64*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- القائمة الجانبية -->
+                <Border Grid.Column="0"
+                       Background="{StaticResource SidebarColor}"
+                       CornerRadius="0,0,0,10">
+                    <StackPanel>
+
+                        <!-- شعار النظام -->
+                        <TextBlock Text="وثّاق"
+                                 FontFamily="{StaticResource TitleFont}"
+                                 FontSize="{StaticResource FontSizeTitle}"
+                                 FontWeight="{StaticResource FontWeightBold}"
+                                 Foreground="{StaticResource TextLightColor}"
+                                 HorizontalAlignment="Center"
+                                 Margin="0,40,0,60"/>
+
+                        <!-- أزرار القائمة -->
+                        <Button Content="📋 تغيير كلمة المرور"
+                               Style="{StaticResource SidebarButton}"
+                               Click="UsersManagement_Click"/>
+
+                        <Button Content="💾 النسخ الاحتياطي"
+                               Style="{StaticResource SidebarButton}"
+                               Click="Backup_Click"/>
+
+                        <Button Content="🤖 الأرشفة بالذكاء الاصطناعي"
+                               Style="{StaticResource SidebarButton}"
+                               Click="AIArchive_Click"/>
+
+                        <Button Content="📊 إدارة التقارير"
+                               Style="{StaticResource SidebarButton}"
+                               Click="Reports_Click"/>
+
+                        <!-- زر تسجيل الخروج -->
+                        <Button Background="DarkRed" Content="🚪 تسجيل الخروج"
+                               Style="{StaticResource SidebarButton}"
+                               Margin="0,40,0,0"
+                               Click="Logout_Click"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- المحتوى الرئيسي -->
+                <Grid Grid.Column="1" Margin="20,20,20,20" Grid.ColumnSpan="3">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- شريط البحث والفلاتر -->
+                    <Border Grid.Row="0"
+                           Background="{StaticResource CardColor}"
+                           CornerRadius="10"
+                           Padding="20"
+                           Margin="0,0,0,20">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <TextBox Grid.Column="0"
+                                    x:Name="SearchTextBox"
+                                    Style="{StaticResource SearchTextBox}"
+                                    Text="ابحث عن وثيقة..."
+                                    Foreground="{StaticResource TextSecondaryColor}"
+                                    TextChanged="SearchTextBox_TextChanged"
+                                    GotFocus="SearchTextBox_GotFocus"
+                                    LostFocus="SearchTextBox_LostFocus"
+                                    Margin="0,0,10,0"/>
+
+                            <Button Grid.Column="1"
+                                   Content="🔍 بحث"
+                                   Style="{StaticResource PrimaryButton}"
+                                   Height="40"
+                                   Click="Search_Click"/>
+
+                            <ComboBox Grid.Column="2"
+                                     x:Name="CategoryFilterComboBox"
+                                     Width="150"
+                                     Height="40"
+                                     Margin="10,0"
+                                     FontFamily="{StaticResource ArabicFont}"
+                                     FontSize="{StaticResource FontSizeNormal}"
+                                     SelectionChanged="CategoryFilterComboBox_SelectionChanged"/>
+
+                            <DatePicker Grid.Column="3"
+                                       x:Name="DateFilterPicker"
+                                       Width="150"
+                                       Height="40"
+                                       FontFamily="{StaticResource ArabicFont}"
+                                       SelectedDateChanged="DateFilterPicker_SelectedDateChanged"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- جدول البيانات -->
+                    <Border Grid.Row="2" 
+        Background="White" 
+        CornerRadius="10" 
+        BorderBrush="#E0E0E0" 
+        BorderThickness="1" 
+        Padding="0" 
+        ClipToBounds="True" 
+        Margin="0,0,0,20">
+
+                        <Grid>
+                            <DataGrid x:Name="DocumentsDataGrid"
+              Style="{StaticResource ModernDataGrid}"
+              CellStyle="{StaticResource ModernDataGridCell}"
+              RowStyle="{StaticResource ModernDataGridRow}"
+              ColumnHeaderStyle="{StaticResource ModernDataGridColumnHeader}"
+              AutoGenerateColumns="False"
+              HeadersVisibility="Column"
+              GridLinesVisibility="Horizontal"
+              HorizontalGridLinesBrush="#EEEEEE"
+              VerticalGridLinesBrush="Transparent"
+              Background="White"
+              BorderThickness="0"
+              RowHeaderWidth="0"
+              CanUserAddRows="False"
+              IsReadOnly="True"
+              AlternationCount="1000000"
+              SelectionMode="Single"
+              SelectionUnit="FullRow"
+              SelectionChanged="DocumentsDataGrid_SelectionChanged"
+              MouseDoubleClick="DocumentsDataGrid_MouseDoubleClick">
+
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="#" Binding="{Binding SequenceNumber}" Width="60"/>
+
+                                    <DataGridTemplateColumn Header="العنوان" Width="*">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="📄" Margin="0,0,5,0" Foreground="Gray"/>
+                                                    <TextBlock Text="{Binding Title}" VerticalAlignment="Center" FontWeight="Medium"/>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+
+                                    <DataGridTextColumn Header="الفئة" Binding="{Binding CategoryName}" Width="120"/>
+
+                                    <DataGridTemplateColumn Header="النوع" Width="80">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Border Background="#F0F0F0" CornerRadius="5" Padding="5,2" HorizontalAlignment="Center">
+                                                    <TextBlock Text="{Binding FileType}" Foreground="#555" FontSize="11" FontWeight="Bold"/>
+                                                </Border>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+
+                                    <DataGridTextColumn Header="تاريخ الإضافة" Binding="{Binding CreatedDate}" Width="150"/>
+                                    <DataGridTextColumn Header="بواسطة" Binding="{Binding CreatedByName}" Width="120"/>
+
+                                </DataGrid.Columns>
+                            </DataGrid>
+
+                            <TextBlock x:Name="EmptyStateText"
+                                       Text="لا توجد وثائق مطابقة للفلترة الحالية"
+                                       FontFamily="{StaticResource ArabicFont}"
+                                       FontSize="18"
+                                       Foreground="{StaticResource TextSecondaryColor}"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       Visibility="Collapsed"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- أزرار العمليات -->
+                    <Border Grid.Row="3"
+                            Background="{StaticResource CardColor}"
+                            CornerRadius="10"
+                            Padding="20"
+                            Margin="0,20,0,0">
+                        <WrapPanel HorizontalAlignment="Center">
+
+                            <Button Content="➕ إضافة ملف"
+                                    Style="{StaticResource SuccessButton}"
+                                    Height="50"
+                                    MinWidth="150"
+                                    FontSize="16"
+                                    FontWeight="Bold"
+                                    Padding="20,10"
+                                    Margin="8"
+                                    Click="AddDocument_Click"/>
+
+                            <Button Background="#FFC7AD00" Content="📷 مسح ضوئي"
+                                    Style="{StaticResource PrimaryButton}"
+                                    Height="50"
+                                    MinWidth="150"
+                                    FontSize="16"
+                                    FontWeight="Bold"
+                                    Padding="20,10"
+                                    Margin="8"
+                                    Click="ScanDocument_Click"/>
+
+                            <Button Content="✏️ تعديل ملف"
+                                    x:Name="EditDocumentActionButton"
+                                    Style="{StaticResource PrimaryButton}"
+                                    Height="50"
+                                    MinWidth="150"
+                                    FontSize="16"
+                                    FontWeight="Bold"
+                                    Padding="20,10"
+                                    Margin="8"
+                                    IsEnabled="False"
+                                    Click="EditDocument_Click"/>
+
+                            <Button Content="🗑️ حذف ملف"
+                                    x:Name="DeleteDocumentButton"
+                                    Style="{StaticResource DangerButton}"
+                                    Height="50"
+                                    MinWidth="150"
+                                    FontSize="16"
+                                    FontWeight="Bold"
+                                    Padding="20,10"
+                                    Margin="8"
+                                    IsEnabled="False"
+                                    Click="DeleteDocument_Click"/>
+
+                            <Button Content="🖨️ طباعة ملف"
+                                    x:Name="PrintDocumentButton"
+                                    Style="{StaticResource SecondaryButton}"
+                                    Height="50"
+                                    MinWidth="150"
+                                    FontSize="16"
+                                    FontWeight="Bold"
+                                    Padding="20,10"
+                                    Margin="8"
+                                    IsEnabled="False"
+                                    Click="PrintDocument_Click"/>
+
+                            <Button Content="📁 إدارة الفئات"
+                                    Style="{StaticResource SecondaryButton}"
+                                    Height="50"
+                                    MinWidth="150"
+                                    FontSize="16"
+                                    FontWeight="Bold"
+                                    Padding="20,10"
+                                    Margin="8"
+                                    Click="ManageCategories_Click"/>
+                        </WrapPanel>
+                    </Border>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

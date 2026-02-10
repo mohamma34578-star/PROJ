@@ -1,0 +1,16 @@
+C:\Users\user\Desktop\proooooooooo\WatthaqArchiveSystem\WatthaqArchiveSystem\obj\Debug\net8.0-windows\WatthaqArchiveSystem.csproj.AssemblyReference.cache
+C:\Users\user\Desktop\proooooooooo\WatthaqArchiveSystem\WatthaqArchiveSystem\obj\Debug\net8.0-windows\Interop.WIA.dll
+C:\Users\user\Desktop\proooooooooo\WatthaqArchiveSystem\WatthaqArchiveSystem\obj\Debug\net8.0-windows\WatthaqArchiveSystem.csproj.ResolveComReference.cache
+C:\Users\user\Desktop\proooooooooo\WatthaqArchiveSystem\WatthaqArchiveSystem\obj\Debug\net8.0-windows\Styles\Fonts.baml
+C:\Users\user\Desktop\proooooooooo\WatthaqArchiveSystem\WatthaqArchiveSystem\obj\Debug\net8.0-windows\Views\ChangePasswordWindow.baml
+C:\Users\user\Desktop\proooooooooo\WatthaqArchiveSystem\WatthaqArchiveSystem\obj\Debug\net8.0-windows\Views\LoginWindow.baml
+C:\Users\user\Desktop\proooooooooo\WatthaqArchiveSystem\WatthaqArchiveSystem\obj\Debug\net8.0-windows\Views\MainWindow.baml
+C:\Users\user\Desktop\proooooooooo\WatthaqArchiveSystem\WatthaqArchiveSystem\obj\Debug\net8.0-windows\Views\ScanWindow.baml
+C:\Users\user\Desktop\proooooooooo\WatthaqArchiveSystem\WatthaqArchiveSystem\obj\Debug\net8.0-windows\App.baml
+C:\Users\user\Desktop\proooooooooo\WatthaqArchiveSystem\WatthaqArchiveSystem\obj\Debug\net8.0-windows\Views\ChangePasswordWindow.g.cs
+C:\Users\user\Desktop\proooooooooo\WatthaqArchiveSystem\WatthaqArchiveSystem\obj\Debug\net8.0-windows\Views\LoginWindow.g.cs
+C:\Users\user\Desktop\proooooooooo\WatthaqArchiveSystem\WatthaqArchiveSystem\obj\Debug\net8.0-windows\Views\MainWindow.g.cs
+C:\Users\user\Desktop\proooooooooo\WatthaqArchiveSystem\WatthaqArchiveSystem\obj\Debug\net8.0-windows\Views\ScanWindow.g.cs
+C:\Users\user\Desktop\proooooooooo\WatthaqArchiveSystem\WatthaqArchiveSystem\obj\Debug\net8.0-windows\App.g.cs
+C:\Users\user\Desktop\proooooooooo\WatthaqArchiveSystem\WatthaqArchiveSystem\obj\Debug\net8.0-windows\WatthaqArchiveSystem_MarkupCompile.cache
+C:\Users\user\Desktop\proooooooooo\WatthaqArchiveSystem\WatthaqArchiveSystem\obj\Debug\net8.0-windows\Styles\ButtonStyles.baml
